@@ -1,30 +1,32 @@
 # Sistema de Pedidos — Engenharia Reversa
 
-## 🎓 Disciplina
-Arquitetura de Sistemas  
-**Professor:** Dr. Renato William Rodrigues de Souza  
-**Curso:** Análise e Desenvolvimento de Sistemas  
-**Instituição:** IFCE — Campus Boa Viagem
+## Disciplina
+- **Disciplina:** Arquitetura de Sistemas
+- **Professor:** Dr. Renato William Rodrigues de Souza
+- **Curso:** Análise e Desenvolvimento de Sistemas
+- **Instituição:** IFCE — Campus Boa Viagem
 
 ## Sobre o Projeto
 
-Este projeto consiste em um sistema de pedidos desenvolvido com HTML, CSS e JavaScript. O objetivo foi realizar a análise e refatoração de um sistema existente, melhorando sua organização, arquitetura e separação de responsabilidades.
+Este projeto consiste na análise e refatoração de um sistema de pedidos desenvolvido em HTML, CSS e JavaScript.
+
+A atividade teve como objetivo analisar a estrutura original do sistema, identificar problemas de organização e arquitetura e aplicar melhorias para facilitar a manutenção e a evolução do código.
 
 ## Problemas identificados
 
-Durante a análise do código original, foram identificados os seguintes problemas:
+Durante a análise do sistema original, foram identificados alguns problemas:
 
-- Baixa coesão entre as funcionalidades.
-- Alto acoplamento entre partes do sistema.
-- Falta de separação de responsabilidades.
-- Organização inadequada dos arquivos.
+- Falta de separação adequada de responsabilidades.
+- Alto acoplamento entre algumas funcionalidades.
+- Baixa organização dos arquivos.
 - Dificuldade de manutenção e evolução do código.
+- Concentração de diferentes responsabilidades em partes do sistema.
 
 ## Melhorias realizadas
 
 O sistema foi reorganizado em módulos, separando as responsabilidades de cada parte.
 
-### Nova estrutura
+A nova estrutura ficou organizada da seguinte forma:
 
 ```text
 projeto/
@@ -32,63 +34,60 @@ projeto/
 ├── style.css
 └── js/
     ├── main.js
+    ├── controllers/
+    │   └── pedidoController.js
+    ├── factories/
+    │   ├── pedidoFactory.js
+    │   └── produtoFactory.js
     ├── models/
     │   ├── produto.js
     │   └── pedido.js
-    ├── factories/
-    │   ├── produtoFactory.js
-    │   └── pedidoFactory.js
-    ├── services/
-    │   └── pedidoService.js
     ├── repositories/
     │   └── pedidoRepositorio.js
-    └── controllers/
-        └── pedidoController.js
+    └── services/
+        └── pedidoService.js
 ```
 
 ### Separação de responsabilidades
 
-- **Models:** representam os dados e as regras principais de Produto e Pedido.
-- **Factories:** responsáveis pela criação dos objetos.
-- **Services:** concentram a lógica de gerenciamento dos pedidos.
-- **Repositories:** responsáveis pela persistência dos dados utilizando LocalStorage.
-- **Controllers:** fazem a comunicação entre a interface e as funcionalidades do sistema.
-- **Main:** realiza a inicialização da aplicação.
+- **Models:** representam os dados e as entidades do sistema.
+- **Factories:** centralizam a criação de produtos e pedidos.
+- **Services:** concentram as regras e operações relacionadas aos pedidos.
+- **Repositories:** cuidam do armazenamento e da recuperação dos dados.
+- **Controllers:** controlam as interações entre a interface e as funcionalidades do sistema.
+- **Main:** inicializa o sistema.
 
 ## Padrões de Projeto aplicados
 
 ### Factory
 
-Foi utilizado o padrão Factory para centralizar a criação de objetos, evitando que a lógica de instanciação fique espalhada pelo sistema.
+O padrão Factory foi utilizado para centralizar a criação de produtos e pedidos, evitando que essa responsabilidade fique espalhada pelo código.
 
-Foram criadas duas classes:
-- ProdutoFactory
-- PedidoFactory
+Foram implementadas as classes `ProdutoFactory` e `PedidoFactory`.
 
 ### Singleton
 
-O padrão Singleton foi aplicado na classe PedidoService para garantir que o sistema utilize uma única instância responsável pelo gerenciamento do pedido atual.
+O padrão Singleton foi aplicado ao `PedidoService`, garantindo que o sistema utilize uma única instância desse serviço durante sua execução.
+
+Isso evita a criação desnecessária de várias instâncias responsáveis pelas operações dos pedidos.
 
 ## Tecnologias utilizadas
 
-- HTML5
-- CSS3
-- JavaScript (ES Modules)
-- Git
-- GitHub
-- LocalStorage
+- HTML
+- CSS
+- JavaScript
+- Git e GitHub
+- Visual Studio Code
 
-## Como executar o projeto
+## Como executar
 
-1. Clone ou baixe o repositório.
+1. Baixe ou clone o repositório.
 2. Abra a pasta do projeto no Visual Studio Code.
-3. Utilize uma extensão como Live Server para iniciar um servidor local.
-4. Abra o endereço disponibilizado pelo servidor no navegador.
+3. Execute o arquivo `index.html` utilizando a extensão Live Server.
+4. Utilize a interface para adicionar produtos e realizar pedidos.
 
-## Versionamento
+## Considerações finais
 
-O Git foi utilizado para acompanhar as alterações realizadas durante o processo de refatoração, mantendo o histórico de desenvolvimento do projeto.
+A refatoração buscou melhorar a organização do sistema, separar as responsabilidades e facilitar a manutenção do código.
 
-## Objetivo final
-
-Aplicar conceitos de Engenharia Reversa, Arquitetura de Software, Design de Software e padrões de projeto, tornando o sistema mais organizado, modular e fácil de manter.
+A aplicação dos padrões Factory e Singleton também contribuiu para uma estrutura mais organizada e adequada aos conceitos estudados na disciplina.
